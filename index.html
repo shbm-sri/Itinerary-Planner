@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinerary Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1><i class="fas fa-map-marked-alt"></i> Itinerary Planner</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" id="addCardBtn">
+                    <i class="fas fa-plus"></i> Add Day
+                </button>
+                <button class="btn btn-secondary" id="todoToggleBtn">
+                    <i class="fas fa-tasks"></i> TODOs
+                </button>
+                <button class="btn btn-secondary" id="exportBtn">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <label for="importFile" class="btn btn-secondary">
+                    <i class="fas fa-upload"></i> Import
+                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                </label>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- TODO Panel -->
+            <div class="todo-panel" id="todoPanel">
+                <div class="todo-header">
+                    <h3><i class="fas fa-check-circle"></i> TODO Items</h3>
+                    <button class="btn btn-small" id="addTodoBtn">
+                        <i class="fas fa-plus"></i> Add TODO
+                    </button>
+                </div>
+                <div class="todo-list" id="todoList">
+                    <!-- TODO items will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Itinerary Cards Container -->
+            <div class="cards-container" id="cardsContainer">
+                <!-- Cards will be dynamically added here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Auto-save indicator -->
+    <div class="auto-save-indicator">
+        <i class="fas fa-cloud-upload-alt"></i>
+        Auto-saved to Drive
+    </div>
+
+    <!-- Modal for editing cards -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Edit Day</h3>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <div class="form-group">
+                        <label for="dayNumber">Day</label>
+                        <input type="text" id="dayNumber" name="dayNumber" placeholder="Day 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cityName">City Name</label>
+                        <input type="text" id="cityName" name="cityName" placeholder="Enter city name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itinerary">Itinerary</label>
+                        <textarea id="itinerary" name="itinerary" placeholder="Add itinerary items (one per line)&#10;Format: Time - Activity (optional time)&#10;Example: 09:00 - Visit Museum" rows="6"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurants">Restaurants</label>
+                        <textarea id="restaurants" name="restaurants" placeholder="Add restaurant names (one per line)" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="thingsToEnsure">Things to Ensure</label>
+                        <textarea id="thingsToEnsure" name="thingsToEnsure" placeholder="Add things to remember/ensure (one per line)" rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="form-actions">
+                    <button type="button" class="btn btn-danger" id="deleteCardBtn">
+                        <i class="fas fa-trash"></i> Delete Day
+                    </button>
+                    <button type="submit" class="btn btn-primary" form="editForm">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding TODO -->
+    <div class="modal" id="todoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add TODO Item</h3>
+                <button class="close-btn" id="closeTodoModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="todoForm">
+                    <div class="form-group">
+                        <label for="todoText">TODO Item</label>
+                        <input type="text" id="todoText" name="todoText" placeholder="Enter TODO item" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add TODO
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
